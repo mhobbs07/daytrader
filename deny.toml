@@ -31,6 +31,13 @@ ignore = [
     { id = "RUSTSEC-2026-0370", reason = "zvariant unmaintained, via keyring; B-095 removes keyring" },
     { id = "RUSTSEC-2026-0371", reason = "zbus_names unmaintained, via keyring; B-095 removes keyring" },
     { id = "RUSTSEC-2026-0372", reason = "zvariant_derive unmaintained, via keyring; B-095 removes keyring" },
+    # --- Published after B-089 merged; no lockfile-only fix exists.
+    # libsqlite3-sys >= 0.39 needs sqlx 0.9.1 (B-208) and rusqlite gone (B-095).
+    # Exposure is local only: a crafted db + -wal pair must be opened; the app
+    # opens only its own database file.
+    { id = "RUSTSEC-2026-0459", reason = "bundled SQLite < 3.54 (CVE-2026-119375); fixed by the B-208 sqlx 0.9.1 upgrade after B-095 removes rusqlite" },
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, no successor release; B-226 replaces it" },
+    { id = "RUSTSEC-2026-0555", reason = "chrono-tz unmaintained, no successor release; B-226 replaces it" },
 ]
 
 [licenses]
